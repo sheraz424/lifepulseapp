@@ -1,0 +1,37 @@
+{
+  "name": "lifepulse-client",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "axios": "^1.6.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0",
+    "react-scripts": "5.0.1",
+    "recharts": "file:\nimport React, { useState, useEffect } from 'react';\nimport { useNavigate } from 'react-router-dom';\nimport api from '../utils/axiosInstance';\n\nconst ResultsPage = () => {\n    const [answers, setAnswers] = useState({});\n    const [loading, setLoading] = useState(true);\n    const navigate = useNavigate();\n\n    useEffect(() => {\n        const fetchResults = async () => {\n            try {\n                const res = await api.get('/survey/me');\n                setAnswers(res.data.answers || {});\n            } catch (err) { \n                console.error(err); \n            }\n            finally { \n                setLoading(false); \n            }\n        };\n        fetchResults();\n    }, []);\n\n    const totalQuestions = Object.keys(answers).length;\n\n    if (loading) return <div style={{ textAlign: 'center', padding: '50px' }}>Loading results...</div>;\n\n    return (\n        <div style={{ \n            minHeight: '100vh', \n            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',\n            padding: '40px'\n        }}>\n            <div style={{ maxWidth: '800px', margin: 'auto', textAlign: 'center' }}>\n                <div style={{ background: 'white', borderRadius: '20px', padding: '40px', margin: '20px 0' }}>\n                    <h1>Your Results</h1>\n                    <div style={{ background: '#e8f5e9', borderRadius: '20px', padding: '40px', margin: '20px 0' }}>\n                        <h2>You completed {totalQuestions} questions!</h2>\n                        <div style={{ fontSize: '64px', margin: '20px 0' }}>🎉</div>\n                        <p>Thank you for completing the Life Pulse assessment.</p>\n                    </div>\n                    \n                    <div style={{ textAlign: 'left', marginTop: '30px' }}>\n                        <h3>Your Answers Summary:</h3>\n                        {Object.entries(answers).slice(0, 10).map(([qId, answer]) => (\n                            <div key={qId} style={{ \n                                background: '#f5f5f5', \n                                margin: '10px 0', \n                                padding: '10px', \n                                borderRadius: '8px' \n                            }}>\n                                <strong>Question {qId}:</strong> {JSON.stringify(answer)}\n                            </div>\n                        ))}\n                        {Object.keys(answers).length > 10 && (\n                            <p>... and {Object.keys(answers).length - 10} more answers</p>\n                        )}\n                    </div>\n                    \n                    <button \n                        onClick={() => navigate('/survey')} \n                        style={{ padding: '12px 24px', background: '#4CAF50', color: 'white', border: 'none', borderRadius: '8px', margin: '10px', cursor: 'pointer' }}\n                    >\n                        Take Survey Again\n                    </button>\n                    <button \n                        onClick={() => {\n                            localStorage.removeItem('token');\n                            localStorage.removeItem('user');\n                            navigate('/login');\n                        }} \n                        style={{ padding: '12px 24px', background: '#2196F3', color: 'white', border: 'none', borderRadius: '8px', margin: '10px', cursor: 'pointer' }}\n                    >\n                        Logout\n                    </button>\n                </div>\n            </div>\n        </div>\n    );\n};\n\nexport default ResultsPage;\n@",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
